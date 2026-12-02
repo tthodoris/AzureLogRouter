@@ -70,6 +70,13 @@ Filters execute in the function, **not as KQL queries**. Field paths are case-se
 - Configuration rejects unknown properties/operators, duplicate origin/workspace/table combinations, conflicting table mappings, invalid endpoints/resource IDs, and source-workspace destinations.
 - Filter trees are limited to 16 levels and 256 nodes.
 
+The [synthetic test configuration](src/LogRouter/routing.synthetic-test.json) also routes `AuditLogs` for its configured origin tenant to `law2` as `FwdAuditLogs_CL` when `InitiatedBy.user.userPrincipalName` contains `@aade.gr` (case-insensitive). This requires `InitiatedBy` to be a nested JSON object in exported records, not a JSON-encoded string. Existing sign-in rules are unchanged. Deploy this configuration to provision the destination table/DCR stream and include `AuditLogs` in the workspace export. Routing does not sort records; query the destination with:
+
+```kusto
+FwdAuditLogs_CL
+| order by TimeGenerated desc
+```
+
 ## Destination schema
 
 Native Azure tables cannot generally be populated by arbitrary reingestion. In particular, `AzureActivity` does not accept the Logs Ingestion API. Each selected source table therefore maps to a custom `_CL` table.

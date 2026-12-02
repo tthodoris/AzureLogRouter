@@ -53,6 +53,17 @@
             "value": "gdouka",
             "ignoreCase": true
           }
+        },
+        {
+          "sourceTable": "AuditLogs",
+          "targetTable": "FwdAuditLogs_CL",
+          "streamName": "Custom-FwdAuditLogs_CL",
+          "filter": {
+            "field": "InitiatedBy.user.userPrincipalName",
+            "op": "contains",
+            "value": "@aade.gr",
+            "ignoreCase": true
+          }
         }
       ]
     }
